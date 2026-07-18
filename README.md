@@ -1,5 +1,14 @@
-# Actividad-Formativa-3
+import java.util.Scanner;
 
+/**
+ * Main.java
+ * Programa de ejemplo que demuestra herencia en Java.
+ * - Clase base: Producto
+ * - Subclases: ProductoElectronico, ProductoTextil
+ * - Se reutilizan atributos y métodos de la clase base.
+ * - Se sobrescribe calcularTotal() cuando es necesario.
+ *
+ */
 
 public class Main {
     public static void main(String[] args) {
@@ -13,7 +22,7 @@ public class Main {
         Producto productoBase = new Producto(precio);
         System.out.println("\n--- Producto base ---");
         System.out.println("Precio base: $" + productoBase.getPrecio());
-        System.out.println("Total calculado (clase base): $" + productoBase.calcularTotal());
+        System.out.println("Total calculado: $" + productoBase.calcularTotal());
 
         // Instanciacion de una subclase: ProductoElectronico
         // Atributo adicional: garantiaEnMeses
@@ -29,7 +38,7 @@ public class Main {
 
         // Instanciación de otra subclase: ProductoTextil
         // Atributo adicional: material
-        ProductoTextil camiseta = new ProductoTextil(800.0, "India", "Algodon");
+        ProductoTextil camiseta = new ProductoTextil(precio, "India", "Algodon");
         System.out.println("\n--- Producto textil ---");
         System.out.println("Precio base: $" + camiseta.getPrecio());
         System.out.println("Material: " + camiseta.getMaterial());
@@ -63,8 +72,7 @@ class Producto {
     /**
      * Metodo para calcular el total con incremento.
      * Este método puede ser reutilizado por las subclases.
-     * Regla: si precio < 1500 -> incremento 11% ; si no -> incremento 8%
-     */
+          */
     public double calcularTotal() {
         if (precio < 1500) {
             return precio * 1.11;
